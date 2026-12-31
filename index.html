@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b32">
+<title>NutriSecure | Smart Nutrition</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f8f5;color:#17372f}
+header{background:linear-gradient(135deg,#073b32,#087b5c);color:white;padding:25px 20px 35px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;background:#d8f5df;border-radius:15px;display:grid;place-items:center;color:#087b5c;font-size:27px;font-weight:bold}
+.brand h1{font-size:24px}
+.brand p{font-size:11px;color:#c6e9d9;margin-top:4px}
+.welcome{margin-top:30px}
+.welcome h2{font-size:25px;margin-bottom:9px}
+.welcome p{font-size:14px;color:#d5eee3;line-height:1.5}
+main{padding:22px 16px;max-width:850px;margin:auto}
+.section-title{font-size:19px;margin:8px 0 15px}
+.search{width:100%;padding:15px;border:1px solid #dce9df;border-radius:13px;background:white;font-size:15px;margin-bottom:23px;outline-color:#15966d}
+.summary{background:white;border:1px solid #e0ece3;border-radius:17px;padding:18px;margin-bottom:25px}
+.summary h3{font-size:16px;margin-bottom:7px}
+.summary p{font-size:13px;color:#718078;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module{background:white;border:1px solid #e1ebe3;border-radius:16px;padding:16px 12px;min-height:140px;text-align:left;cursor:pointer;color:#17372f;box-shadow:0 3px 12px #123b3010}
+.module:active{transform:scale(.98)}
+.module .emoji{font-size:25px;margin-bottom:12px}
+.module h3{font-size:14px;margin-bottom:7px}
+.module p{font-size:11px;color:#718078;line-height:1.45}
+footer{text-align:center;padding:30px 15px;color:#75877d;font-size:12px;line-height:1.7}
+.notice{background:#e8f5ec;border-radius:12px;padding:14px;margin-top:20px;font-size:12px;line-height:1.5;color:#315a43}
+#detail{display:none;background:white;padding:22px;border-radius:18px;margin-top:20px;border:1px solid #dce9df}
+#detail button{margin-top:15px;background:#087b5c;color:white;border:0;padding:11px 20px;border-radius:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      <h1>NutriSecure</h1>
+      <p>SMART NUTRITION. HEALTHY YOU.</p>
+    </div>
+  </div>
+  <div class="welcome">
+    <h2>Your wellness journey starts here 🌿</h2>
+    <p>Explore nutrition knowledge, food choices and healthy everyday habits.</p>
+  </div>
+</header>
+
+<main>
+  <input class="search" id="search" placeholder="🔍 Search nutrition modules..." oninput="filterModules()">
+
+  <div class="summary">
+    <h3>Welcome to NutriSecure ✨</h3>
+    <p>Your personal nutrition and wellness learning space. Explore the tools below and build healthier everyday habits.</p>
+  </div>
+
+  <h2 class="section-title">Explore 14 Modules</h2>
+
+  <div class="grid" id="modules">
+    <button class="module" onclick="showDetail(0)"><div class="emoji">👤</div><h3>Nutrition Profile</h3><p>Organize your basic nutrition preferences.</p></button>
+    <button class="module" onclick="showDetail(1)"><div class="emoji">🧪</div><h3>Blood Report Guide</h3><p>Understand common lab report terms.</p></button>
+    <button class="module" onclick="showDetail(2)"><div class="emoji">🥗</div><h3>Food Explorer</h3><p>Explore foods and their nutrients.</p></button>
+    <button class="module" onclick="showDetail(3)"><div class="emoji">🌈</div><h3>Nutrient Education</h3><p>Learn about vitamins and minerals.</p></button>
+    <button class="module" onclick="showDetail(4)"><div class="emoji">📏</div><h3>Food Portions</h3><p>Learn about balanced food portions.</p></button>
+    <button class="module" onclick="showDetail(5)"><div class="emoji">💧</div><h3>Water Tracker</h3><p>Record your daily water intake.</p></button>
+    <button class="module" onclick="showDetail(6)"><div class="emoji">🌱</div><h3>Digestive Journal</h3><p>Record digestion-related experiences.</p></button>
+    <button class="module" onclick="showDetail(7)"><div class="emoji">🍽️</div><h3>Meal Planner</h3><p>Explore balanced meal ideas.</p></button>
+    <button class="module" onclick="showDetail(8)"><div class="emoji">🥣</div><h3>Smart Plate Guide</h3><p>Learn how to build a varied plate.</p></button>
+    <button class="module" onclick="showDetail(9)"><div class="emoji">🌍</div><h3>Global Veg Foods</h3><p>Discover vegetarian foods worldwide.</p></button>
+    <button class="module" onclick="showDetail(10)"><div class="emoji">🚰</div><h3>Hydration Guide</h3><p>Learn about everyday hydration.</p></button>
+    <button class="module" onclick="showDetail(11)"><div class="emoji">📊</div><h3>Wellness Trends</h3><p>Review your recorded wellness patterns.</p></button>
+    <button class="module" onclick="showDetail(12)"><div class="emoji">🗓️</div><h3>Meal Schedule</h3><p>Organize a flexible meal routine.</p></button>
+    <button class="module" onclick="showDetail(13)"><div class="emoji">🔄</div><h3>Food Alternatives</h3><p>Discover alternative food options.</p></button>
+  </div>
+
+  <div id="detail">
+    <h2 id="detailTitle"></h2>
+    <p id="detailText" style="margin-top:12px;line-height:1.6;color:#64766b"></p>
+    <button onclick="closeDetail()">Back to modules</button>
+  </div>
+
+  <div class="notice">
+    <b>Health information:</b> NutriSecure is an educational concept. It does not diagnose deficiencies or replace professional medical advice. Nutrient levels require appropriate medical testing.
+  </div>
+</main>
+
+<footer>
+  <b>NutriSecure</b><br>
+  Smart Nutrition. Healthy You.<br>
+  © 2026 NutriSecure
+</footer>
+
+<script>
+const descriptions=[
+"Create a profile of your food preferences and nutrition interests.",
+"Learn what common blood report measurements mean. A healthcare professional should interpret your results.",
+"Explore food information and learn about different food groups.",
+"Discover the roles of vitamins and minerals in the body.",
+"Learn flexible, balanced food portion concepts without restrictive rules.",
+"Record water intake and build awareness of hydration habits.",
+"Keep a journal of digestive experiences and discuss ongoing concerns with a healthcare professional.",
+"Explore flexible meal ideas with a variety of food groups.",
+"Learn how to include different food groups in a balanced plate.",
+"Discover vegetarian dishes and ingredients from different countries.",
+"Learn about hydration and factors that influence everyday fluid needs.",
+"Review patterns in information you choose to record.",
+"Build a flexible routine for meals that fits your daily schedule.",
+"Explore different foods that can provide similar nutrients."
+];
+const names=[
+"Nutrition Profile","Blood Report Guide","Food Explorer","Nutrient Education",
+"Food Portions","Water Tracker","Digestive Journal","Meal Planner",
+"Smart Plate Guide","Global Veg Foods","Hydration Guide","Wellness Trends",
+"Meal Schedule","Food Alternatives"
+];
+function showDetail(i){
+ document.getElementById("detailTitle").textContent=names[i];
+ document.getElementById("detailText").textContent=descriptions[i];
+ document.getElementById("detail").style.display="block";
+ document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
+}
+function filterModules(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".module").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+ });
+}
+</script>
+</body>
+</html>
