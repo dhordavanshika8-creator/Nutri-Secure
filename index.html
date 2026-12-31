@@ -4,135 +4,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073b32">
+<meta name="theme-color" content="#075344">
 <title>NutriSecure | Smart Nutrition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f8f5;color:#17372f}
-header{background:linear-gradient(135deg,#073b32,#087b5c);color:white;padding:25px 20px 35px;border-radius:0 0 28px 28px}
+body{font-family:Arial,sans-serif;background:#f2f8f4;color:#173b31}
+header{background:linear-gradient(135deg,#063c32,#098366);color:white;padding:24px 20px 30px;border-radius:0 0 28px 28px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;background:#d8f5df;border-radius:15px;display:grid;place-items:center;color:#087b5c;font-size:27px;font-weight:bold}
-.brand h1{font-size:24px}
-.brand p{font-size:11px;color:#c6e9d9;margin-top:4px}
-.welcome{margin-top:30px}
-.welcome h2{font-size:25px;margin-bottom:9px}
-.welcome p{font-size:14px;color:#d5eee3;line-height:1.5}
-main{padding:22px 16px;max-width:850px;margin:auto}
-.section-title{font-size:19px;margin:8px 0 15px}
-.search{width:100%;padding:15px;border:1px solid #dce9df;border-radius:13px;background:white;font-size:15px;margin-bottom:23px;outline-color:#15966d}
+.logo{width:50px;height:50px;background:#d9f8e5;border-radius:16px;display:grid;place-items:center;color:#08785b;font-size:26px;font-weight:bold}
+.brand h1{font-size:23px}
+.brand p{font-size:11px;color:#d2eee0;margin-top:5px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.profile-link{border:1px solid #ffffff80;background:#ffffff18;color:white;padding:10px 12px;border-radius:12px;font-weight:bold}
+.welcome{margin-top:27px}
+.welcome h2{font-size:25px;line-height:1.3;margin-bottom:10px}
+.welcome p{font-size:14px;line-height:1.6;color:#d9eee4}
+main{max-width:850px;margin:auto;padding:22px 16px}
+.search{width:100%;padding:15px;border:1px solid #dce9df;border-radius:13px;background:white;font-size:15px;margin-bottom:22px}
+.section-title{font-size:19px;margin:10px 0 16px}
 .summary{background:white;border:1px solid #e0ece3;border-radius:17px;padding:18px;margin-bottom:25px}
-.summary h3{font-size:16px;margin-bottom:7px}
-.summary p{font-size:13px;color:#718078;line-height:1.5}
+.summary p{font-size:13px;color:#718078;line-height:1.6;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.module{background:white;border:1px solid #e1ebe3;border-radius:16px;padding:16px 12px;min-height:140px;text-align:left;cursor:pointer;color:#17372f;box-shadow:0 3px 12px #123b3010}
+.module{background:white;border:1px solid #e1ebe3;border-radius:16px;padding:16px 12px;min-height:140px;text-align:left;color:#17372f;box-shadow:0 3px 12px #123b3010;cursor:pointer}
 .module:active{transform:scale(.98)}
-.module .emoji{font-size:25px;margin-bottom:12px}
-.module h3{font-size:14px;margin-bottom:7px}
-.module p{font-size:11px;color:#718078;line-height:1.45}
-footer{text-align:center;padding:30px 15px;color:#75877d;font-size:12px;line-height:1.7}
-.notice{background:#e8f5ec;border-radius:12px;padding:14px;margin-top:20px;font-size:12px;line-height:1.5;color:#315a43}
-#detail{display:none;background:white;padding:22px;border-radius:18px;margin-top:20px;border:1px solid #dce9df}
-#detail button{margin-top:15px;background:#087b5c;color:white;border:0;padding:11px 20px;border-radius:10px}
+.emoji{font-size:26px;margin-bottom:12px}
+.module h3{font-size:14px;margin-bottom:8px}
+.module p{font-size:11px;color:#718078;line-height:1.5}
+.screen{display:none;background:white;border:1px solid #dce9df;border-radius:18px;padding:20px}
+.screen.active{display:block}
+.back{border:0;background:#e8f5ed;color:#08785b;padding:10px 14px;border-radius:10px;font-weight:bold;margin-bottom:20px}
+.screen h2{font-size:23px;margin-bottom:8px}
+.intro{color:#728178;font-size:13px;line-height:1.6;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:16px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d6e4d9;border-radius:11px;background:#fff;font-size:15px;color:#173b31}
+.primary{background:#08785b;color:white;border:0;padding:14px 18px;border-radius:11px;font-weight:bold;width:100%;margin-top:20px;font-size:15px}
+.secondary{background:#e8f5ed;color:#08785b;border:0;padding:13px;border-radius:11px;width:100%;margin-top:10px;font-weight:bold}
+.saved{background:#eaf7ed;color:#176b43;padding:14px;border-radius:12px;margin-top:18px;font-size:13px;line-height:1.6}
+.notice{background:#f0f6ed;border-radius:12px;padding:14px;margin-top:20px;font-size:12px;line-height:1.6;color:#42634c}
+footer{text-align:center;padding:28px 10px;color:#75877d;font-size:12px;line-height:1.7}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
+ <div class="topbar">
   <div class="brand">
-    <div class="logo">N</div>
-    <div>
-      <h1>NutriSecure</h1>
-      <p>SMART NUTRITION. HEALTHY YOU.</p>
-    </div>
+   <div class="logo">N</div>
+   <div><h1>NutriSecure</h1><p>SMART NUTRITION. HEALTHY YOU.</p></div>
   </div>
-  <div class="welcome">
-    <h2>Your wellness journey starts here 🌿</h2>
-    <p>Explore nutrition knowledge, food choices and healthy everyday habits.</p>
-  </div>
+  <button class="profile-link" onclick="openProfile()">My Profile</button>
+ </div>
+ <div class="welcome">
+  <h2>Your wellness journey starts here 🌿</h2>
+  <p>Explore nutrition knowledge, food choices and healthy everyday habits.</p>
+ </div>
 </header>
 
 <main>
+ <section id="homeScreen" class="screen active">
   <input class="search" id="search" placeholder="🔍 Search nutrition modules..." oninput="filterModules()">
-
   <div class="summary">
-    <h3>Welcome to NutriSecure ✨</h3>
-    <p>Your personal nutrition and wellness learning space. Explore the tools below and build healthier everyday habits.</p>
+   <h3>Welcome to NutriSecure ✨</h3>
+   <p>Your personal nutrition and wellness learning space. Explore the tools below and build healthy everyday habits.</p>
   </div>
-
   <h2 class="section-title">Explore 14 Modules</h2>
-
   <div class="grid" id="modules">
-    <button class="module" onclick="showDetail(0)"><div class="emoji">👤</div><h3>Nutrition Profile</h3><p>Organize your basic nutrition preferences.</p></button>
-    <button class="module" onclick="showDetail(1)"><div class="emoji">🧪</div><h3>Blood Report Guide</h3><p>Understand common lab report terms.</p></button>
-    <button class="module" onclick="showDetail(2)"><div class="emoji">🥗</div><h3>Food Explorer</h3><p>Explore foods and their nutrients.</p></button>
-    <button class="module" onclick="showDetail(3)"><div class="emoji">🌈</div><h3>Nutrient Education</h3><p>Learn about vitamins and minerals.</p></button>
-    <button class="module" onclick="showDetail(4)"><div class="emoji">📏</div><h3>Food Portions</h3><p>Learn about balanced food portions.</p></button>
-    <button class="module" onclick="showDetail(5)"><div class="emoji">💧</div><h3>Water Tracker</h3><p>Record your daily water intake.</p></button>
-    <button class="module" onclick="showDetail(6)"><div class="emoji">🌱</div><h3>Digestive Journal</h3><p>Record digestion-related experiences.</p></button>
-    <button class="module" onclick="showDetail(7)"><div class="emoji">🍽️</div><h3>Meal Planner</h3><p>Explore balanced meal ideas.</p></button>
-    <button class="module" onclick="showDetail(8)"><div class="emoji">🥣</div><h3>Smart Plate Guide</h3><p>Learn how to build a varied plate.</p></button>
-    <button class="module" onclick="showDetail(9)"><div class="emoji">🌍</div><h3>Global Veg Foods</h3><p>Discover vegetarian foods worldwide.</p></button>
-    <button class="module" onclick="showDetail(10)"><div class="emoji">🚰</div><h3>Hydration Guide</h3><p>Learn about everyday hydration.</p></button>
-    <button class="module" onclick="showDetail(11)"><div class="emoji">📊</div><h3>Wellness Trends</h3><p>Review your recorded wellness patterns.</p></button>
-    <button class="module" onclick="showDetail(12)"><div class="emoji">🗓️</div><h3>Meal Schedule</h3><p>Organize a flexible meal routine.</p></button>
-    <button class="module" onclick="showDetail(13)"><div class="emoji">🔄</div><h3>Food Alternatives</h3><p>Discover alternative food options.</p></button>
+   <button class="module" onclick="openModule(0)"><div class="emoji">👤</div><h3>Nutrition Profile</h3><p>Organize your basic nutrition preferences.</p></button>
+   <button class="module" onclick="openModule(1)"><div class="emoji">🧪</div><h3>Blood Report Guide</h3><p>Understand common lab report terms.</p></button>
+   <button class="module" onclick="openModule(2)"><div class="emoji">🥗</div><h3>Food Explorer</h3><p>Explore foods and their nutrients.</p></button>
+   <button class="module" onclick="openModule(3)"><div class="emoji">🌈</div><h3>Nutrient Education</h3><p>Learn about vitamins and minerals.</p></button>
+   <button class="module" onclick="openModule(4)"><div class="emoji">📏</div><h3>Food Portions</h3><p>Learn about balanced food portions.</p></button>
+   <button class="module" onclick="openModule(5)"><div class="emoji">💧</div><h3>Water Tracker</h3><p>Record your water intake.</p></button>
+   <button class="module" onclick="openModule(6)"><div class="emoji">🌱</div><h3>Digestive Journal</h3><p>Record digestion-related experiences.</p></button>
+   <button class="module" onclick="openModule(7)"><div class="emoji">🍽️</div><h3>Meal Planner</h3><p>Explore balanced meal ideas.</p></button>
+   <button class="module" onclick="openModule(8)"><div class="emoji">🥣</div><h3>Smart Plate Guide</h3><p>Learn how to build a varied plate.</p></button>
+   <button class="module" onclick="openModule(9)"><div class="emoji">🌍</div><h3>Global Veg Foods</h3><p>Discover vegetarian foods worldwide.</p></button>
+   <button class="module" onclick="openModule(10)"><div class="emoji">🚰</div><h3>Hydration Guide</h3><p>Learn about everyday hydration.</p></button>
+   <button class="module" onclick="openModule(11)"><div class="emoji">📊</div><h3>Wellness Trends</h3><p>Review recorded wellness patterns.</p></button>
+   <button class="module" onclick="openModule(12)"><div class="emoji">🗓️</div><h3>Meal Schedule</h3><p>Organize a flexible meal routine.</p></button>
+   <button class="module" onclick="openModule(13)"><div class="emoji">🔄</div><h3>Food Alternatives</h3><p>Discover alternative food options.</p></button>
   </div>
+ </section>
 
-  <div id="detail">
-    <h2 id="detailTitle"></h2>
-    <p id="detailText" style="margin-top:12px;line-height:1.6;color:#64766b"></p>
-    <button onclick="closeDetail()">Back to modules</button>
-  </div>
+ <section id="profileScreen" class="screen">
+  <button class="back" onclick="goHome()">← Back to Home</button>
+  <h2>My Nutrition Profile 👤</h2>
+  <p class="intro">Set up your basic preferences to personalize your NutriSecure experience.</p>
+  <form id="profileForm">
+   <label for="nickname">Name or nickname (optional)</label>
+   <input id="nickname" maxlength="40" placeholder="Enter your name">
+   <label for="food">Food preference</label>
+   <select id="food">
+    <option value="Vegetarian">Vegetarian</option>
+    <option value="Vegan">Vegan</option>
+    <option value="Eggetarian">Eggetarian</option>
+    <option value="Other">Other</option>
+   </select>
+   <label for="language">Preferred language</label>
+   <select id="language">
+    <option>English</option>
+    <option>Hindi</option>
+    <option>Gujarati</option>
+   </select>
+   <label for="interest">Main interest</label>
+   <select id="interest">
+    <option>Learning about nutrition</option>
+    <option>Understanding food nutrients</option>
+    <option>Building healthy habits</option>
+    <option>Exploring vegetarian foods</option>
+   </select>
+   <button class="primary" type="submit">Save My Profile</button>
+  </form>
+  <div id="savedProfile"></div>
+  <button class="secondary" onclick="clearProfile()">Clear saved profile</button>
+  <div class="notice">Your profile is stored in this browser on this device for this prototype. Avoid entering private medical information.</div>
+ </section>
 
-  <div class="notice">
-    <b>Health information:</b> NutriSecure is an educational concept. It does not diagnose deficiencies or replace professional medical advice. Nutrient levels require appropriate medical testing.
-  </div>
+ <section id="moduleScreen" class="screen">
+  <button class="back" onclick="goHome()">← Back to Home</button>
+  <h2 id="moduleTitle"></h2>
+  <p class="intro" id="moduleDescription"></p>
+  <div class="notice">This module is part of the NutriSecure prototype. Its full interactive features will be developed in later steps.</div>
+ </section>
+
+ <div class="notice">NutriSecure is an educational prototype, not a medical diagnostic tool. It cannot determine vitamin levels from a face, palm or other image. Medical tests and qualified healthcare professionals are needed to assess deficiencies.</div>
 </main>
 
-<footer>
-  <b>NutriSecure</b><br>
-  Smart Nutrition. Healthy You.<br>
-  © 2026 NutriSecure
-</footer>
+<footer><b>NutriSecure</b><br>Smart Nutrition. Healthy You.<br>© 2026 NutriSecure</footer>
 
 <script>
+const names=["Nutrition Profile","Blood Report Guide","Food Explorer","Nutrient Education","Food Portions","Water Tracker","Digestive Journal","Meal Planner","Smart Plate Guide","Global Veg Foods","Hydration Guide","Wellness Trends","Meal Schedule","Food Alternatives"];
 const descriptions=[
-"Create a profile of your food preferences and nutrition interests.",
-"Learn what common blood report measurements mean. A healthcare professional should interpret your results.",
-"Explore food information and learn about different food groups.",
-"Discover the roles of vitamins and minerals in the body.",
-"Learn flexible, balanced food portion concepts without restrictive rules.",
-"Record water intake and build awareness of hydration habits.",
-"Keep a journal of digestive experiences and discuss ongoing concerns with a healthcare professional.",
-"Explore flexible meal ideas with a variety of food groups.",
-"Learn how to include different food groups in a balanced plate.",
-"Discover vegetarian dishes and ingredients from different countries.",
-"Learn about hydration and factors that influence everyday fluid needs.",
+"Organize your basic food preferences and interests.",
+"Learn what common laboratory report terms mean. Ask a healthcare professional to interpret your results.",
+"Explore different foods and learn about their nutrients.",
+"Learn about the roles of vitamins and minerals in the body.",
+"Explore balanced food portions without restrictive rules.",
+"Learn about hydration and record your water intake.",
+"Record digestive experiences and discuss ongoing concerns with a healthcare professional.",
+"Explore flexible and varied meal ideas.",
+"Learn about building a varied and balanced plate.",
+"Discover vegetarian ingredients and dishes from around the world.",
+"Explore general information about everyday hydration.",
 "Review patterns in information you choose to record.",
-"Build a flexible routine for meals that fits your daily schedule.",
-"Explore different foods that can provide similar nutrients."
+"Organize a flexible routine for meals.",
+"Discover alternative foods and ingredients."
 ];
-const names=[
-"Nutrition Profile","Blood Report Guide","Food Explorer","Nutrient Education",
-"Food Portions","Water Tracker","Digestive Journal","Meal Planner",
-"Smart Plate Guide","Global Veg Foods","Hydration Guide","Wellness Trends",
-"Meal Schedule","Food Alternatives"
-];
-function showDetail(i){
- document.getElementById("detailTitle").textContent=names[i];
- document.getElementById("detailText").textContent=descriptions[i];
- document.getElementById("detail").style.display="block";
- document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
 }
-function closeDetail(){
- document.getElementById("detail").style.display="none";
+function goHome(){showScreen("homeScreen")}
+function openProfile(){
+ loadProfile();
+ showScreen("profileScreen");
+}
+function openModule(i){
+ if(i===0){openProfile();return}
+ document.getElementById("moduleTitle").textContent=names[i];
+ document.getElementById("moduleDescription").textContent=descriptions[i];
+ showScreen("moduleScreen");
 }
 function filterModules(){
- let q=document.getElementById("search").value.toLowerCase();
+ const q=document.getElementById("search").value.toLowerCase();
  document.querySelectorAll(".module").forEach(card=>{
   card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
  });
+}
+function loadProfile(){
+ try{
+  const p=JSON.parse(localStorage.getItem("nutrisecure_profile")||"null");
+  if(!p)return;
+  document.getElementById("nickname").value=p.nickname||"";
+  document.getElementById("food").value=p.food||"Vegetarian";
+  document.getElementById("language").value=p.language||"English";
+  document.getElementById("interest").value=p.interest||"Learning about nutrition";
+  document.getElementById("savedProfile").innerHTML='<div class="saved"><b>Profile saved on this device ✓</b><br>Name: '+escapeText(p.nickname||"Not provided")+'<br>Food preference: '+escapeText(p.food)+'<br>Language: '+escapeText(p.language)+'<br>Interest: '+escapeText(p.interest)+'</div>';
+ }catch(e){}
+}
+function escapeText(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.getElementById("profileForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const p={
+  nickname:document.getElementById("nickname").value.trim(),
+  food:document.getElementById("food").value,
+  language:document.getElementById("language").value,
+  interest:document.getElementById("interest").value
+ };
+ try{
+  localStorage.setItem("nutrisecure_profile",JSON.stringify(p));
+  loadProfile();
+  alert("Your NutriSecure profile has been saved on this device!");
+ }catch(e){
+  alert("Could not save the profile in this browser.");
+ }
+});
+function clearProfile(){
+ if(confirm("Clear the profile saved in this browser?")){
+  localStorage.removeItem("nutrisecure_profile");
+  document.getElementById("profileForm").reset();
+  document.getElementById("savedProfile").innerHTML="";
+ }
 }
 </script>
 </body>
